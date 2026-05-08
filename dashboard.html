@@ -1,0 +1,60 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<div class="stats">
+
+    <div class="card">
+        <h3>💰 Revenus</h3>
+        <p>{{ stats.revenue }} $</p>
+    </div>
+
+    <div class="card">
+        <h3>🛒 Commandes</h3>
+        <p>{{ stats.orders }}</p>
+    </div>
+
+    <div class="card">
+        <h3>👤 Clients</h3>
+        <p>{{ stats.clients }}</p>
+    </div>
+
+    <div class="card">
+        <h3>📦 Produits</h3>
+        <p>{{ stats.products }}</p>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h2>Dernières commandes</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Prix</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>#001</td>
+            <td>John Doe</td>
+            <td>120$</td>
+            <td>Payé</td>
+        </tr>
+
+        <tr>
+            <td>#002</td>
+            <td>Sarah</td>
+            <td>80$</td>
+            <td>En attente</td>
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}

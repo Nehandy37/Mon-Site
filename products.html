@@ -1,0 +1,47 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h2>Produits</h2>
+
+    <form method="POST" action="{{ url_for('add_product') }}">
+
+        <input name="name" placeholder="Nom" required>
+        <input name="price" placeholder="Prix" required>
+        <input name="category" placeholder="Catégorie" required>
+
+        <button type="submit">Ajouter</button>
+
+    </form>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Catégorie</th>
+            <th></th>
+        </tr>
+
+        {% for p in products %}
+
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.price }}</td>
+            <td>{{ p.category }}</td>
+            <td>
+                <a href="{{ url_for('delete_product', index=loop.index0) }}">❌</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

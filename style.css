@@ -1,0 +1,411 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    background:#ffffff;
+    color:#111;
+    font-family:Arial,sans-serif;
+}
+
+/* HEADER */
+.header{
+    width:100%;
+    height:80px;
+
+    background:#f3e7d3;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 25px;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+}
+
+/* TAGLINE */
+.header-tagline{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+
+    font-size:11px;
+    letter-spacing:3px;
+
+    opacity:0.75;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    border:none;
+
+    background:#111;
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+
+    top:80px;
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:10px 25px;
+
+    z-index:999;
+
+    border-bottom:1px solid #eee;
+}
+
+/* NAV LINKS */
+.nav-box{
+    display:flex;
+    gap:20px;
+}
+
+.nav-box a{
+    text-decoration:none;
+    color:#111;
+    font-size:13px;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    align-items:center;
+
+    border:1px solid #ddd;
+
+    border-radius:20px;
+
+    padding:5px 10px;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+}
+
+/* MAIN */
+.main{
+    margin-top:160px;
+
+    width:100%;
+    max-width:1200px;
+
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:0.7;
+    margin-bottom:20px;
+}
+
+.hero button{
+    padding:12px 20px;
+
+    border:none;
+
+    background:#111;
+    color:white;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* PRODUCTS TITLE */
+.products-title{
+    padding:20px;
+}
+
+/* PRODUCTS */
+.products-container{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(220px,1fr));
+
+    gap:20px;
+
+    padding:20px;
+}
+
+/* CARD */
+.product-card{
+    background:white;
+
+    border:1px solid #eee;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* CATEGORY */
+.product-category{
+    font-size:11px;
+    opacity:0.6;
+    margin-bottom:10px;
+}
+
+/* ADD TO CART */
+.add-to-cart{
+    margin-top:12px;
+
+    border:none;
+
+    background:#00eaff;
+
+    padding:10px 14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* CART */
+.cart-box{
+    position:fixed;
+
+    top:120px;
+    right:20px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:10px 14px;
+
+    z-index:1000;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+
+    padding:20px;
+
+    opacity:0.6;
+}
+
+/* LOGO HALO */
+.logo-halo{
+    position:relative;
+    display:inline-block;
+}
+
+.logo-halo::before{
+    content:"";
+
+    position:absolute;
+
+    width:80px;
+    height:80px;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:conic-gradient(
+        cyan,
+        transparent,
+        gold,
+        transparent,
+        cyan
+    );
+
+    filter:blur(6px);
+
+    animation:spinLogo 6s linear infinite;
+}
+
+.logo-halo img{
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    position:relative;
+    z-index:2;
+}
+
+@keyframes spinLogo{
+
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+}
+
+/* LOGIN PAGE */
+body.login-page{
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle,#ffffff,#f2f2f2);
+}
+
+/* LOGIN CARD */
+.login-card{
+    position:relative;
+
+    width:340px;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    background:#1a1a1a;
+
+    color:white;
+
+    overflow:hidden;
+
+    text-align:center;
+}
+
+.login-card::before{
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:inherit;
+
+    background:conic-gradient(
+        cyan,
+        transparent,
+        cyan,
+        transparent,
+        cyan
+    );
+
+    animation:spinBorder 4s linear infinite;
+}
+
+.login-card::after{
+    content:"";
+
+    position:absolute;
+
+    inset:2px;
+
+    background:#1a1a1a;
+
+    border-radius:inherit;
+
+    z-index:1;
+}
+
+.login-card *{
+    position:relative;
+    z-index:2;
+}
+
+/* LOGIN FORM */
+.login-form input{
+    width:100%;
+
+    padding:12px;
+
+    margin-top:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    outline:none;
+}
+
+.login-form button{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#00eaff;
+
+    cursor:pointer;
+}
+
+/* ERROR */
+.error-message{
+    color:red;
+    font-size:12px;
+    margin-top:10px;
+}
+
+@keyframes spinBorder{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero">
+
+    <h1>Maison de Couture</h1>
+
+    <p>Le luxe, le style, la perfection</p>
+
+    <button>
+        Découvrir la collection
+    </button>
+
+</div>
+
+<!-- TITLE -->
+<h2 id="titleBox" class="products-title">
+    Tous Les Produits
+</h2>
+
+<!-- PRODUCTS -->
+<div id="products-container" class="products-container">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        <div class="product-category">
+            {{ product.category }}
+        </div>
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.price }}€</p>
+
+        <button class="add-to-cart">
+            Ajouter au panier
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
